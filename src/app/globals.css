@@ -24,3 +24,5 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.theme-btn{border:1px solid var(--line);background:transparent;color:inherit;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:700}html[data-theme="dark"] body{background:#0e1729;color:#e7eefc}html[data-theme="dark"] .nav,html[data-theme="dark"] .card,html[data-theme="dark"] .art-card{background:#16243b;color:#e7eefc}html[data-theme="dark"] .section.soft,html[data-theme="dark"] .side,html[data-theme="dark"] .stat{background:#111e33}html[data-theme="dark"] .muted{color:#a7b6cc}html[data-theme="dark"] .navlinks{color:#c7d3e5}html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[data-theme="dark"] .field textarea,html[data-theme="dark"] .search{background:#101d31;color:#e7eefc;border-color:#30425f}html[data-theme="dark"] th{background:#101d31;color:#b9c8de}html[data-theme="dark"] td{border-color:#30425f}html[data-theme="dark"] .section{background:transparent}

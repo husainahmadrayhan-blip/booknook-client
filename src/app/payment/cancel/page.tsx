@@ -1,0 +1,1 @@
+import Link from "next/link";export default function Cancel(){return <main className="page container center"><h1>Checkout cancelled</h1><p className="muted">No payment was completed.</p><Link className="btn" href="/pricing">Back to pricing</Link></main>}

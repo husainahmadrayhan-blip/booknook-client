@@ -1,0 +1,1 @@
+import PostTuition from "../../../../components/PostTuition";export default function Page(){return <PostTuition/>}

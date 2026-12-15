@@ -2,7 +2,9 @@
 
 Responsive Next.js App Router frontend for the MentorLagbe Smart Tuition & Mentorship Platform.
 
-- **Live URL:** https://mentorlagbe-client.vercel.app
+- **Frontend preview:** https://booknook-client-1wtc-git-mentorlagbe-sync-husainahmadrayhan.vercel.app
+- **API deployment:** https://mentorlagbe-api-husainahmadrayhan.vercel.app
+- **API configuration:** Add `MONGODB_URI`, `JWT_SECRET`, and the shared `INTERNAL_AUTH_SECRET` to the API Vercel project; add `BETTER_AUTH_SECRET` and the same `INTERNAL_AUTH_SECRET` to the client Vercel project before testing production sign-in and data requests.
 - **Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS, BetterAuth, Sonner.
 - **Database design:** exactly four MongoDB collections — users, tuitions, applications, and payments. BetterAuth's credential accounts, sessions, verification and rate-limit storage are contained within users.
 - **Features:** responsive landing page with live featured tuitions; server-side search, subject/class/mode filters and pagination; tuition details and student-only application flow; Student/Tutor/Admin dashboards with collapsible sidebar; saved tuitions; applicant decisions; admin moderation and transaction views; profile and ImgBB uploads; Stripe checkout; accepted-student reviews; dark/light theme; toast notifications.

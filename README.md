@@ -2,7 +2,8 @@
 
 Responsive Next.js App Router frontend for the MentorLagbe Smart Tuition & Mentorship Platform.
 
-- **Live site:** https://mentorlagbe-client.vercel.app`r`n- **Frontend preview:** https://booknook-client-1wtc-git-mentorlagbe-sync-husainahmadrayhan.vercel.app
+- **Live site:** https://mentorlagbe-client.vercel.app
+- **Frontend preview:** https://booknook-client-1wtc-git-mentorlagbe-history-husainahmadrayhan.vercel.app
 - **API deployment:** https://mentorlagbe-api-husainahmadrayhan.vercel.app
 - **API configuration:** Add `MONGODB_URI`, `JWT_SECRET`, and the shared `INTERNAL_AUTH_SECRET` to the API Vercel project; add `BETTER_AUTH_SECRET` and the same `INTERNAL_AUTH_SECRET` to the client Vercel project before testing production sign-in and data requests.
 - **Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS, BetterAuth, Sonner.

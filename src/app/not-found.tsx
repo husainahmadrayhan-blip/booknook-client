@@ -1,3 +1,1 @@
-import Link from "next/link";
-import { SiteShell } from "@/components/site-shell";
-export default function NotFound(){return <SiteShell><main className="section not-found"><span className="eyebrow">404 · PAGE NOT FOUND</span><h2>This page wandered off<span className="period">.</span></h2><p>We could not find the page you were looking for. Let us get you back to the shelves.</p><Link href="/" className="btn btn-dark">Back to Home →</Link></main></SiteShell>}
+import Link from "next/link";export default function NotFound(){return <main className="page container center"><h1 className="page-title">404 — Page not found</h1><p className="muted">The page you're looking for may have moved.</p><Link className="btn" href="/">Back to home</Link></main>}

@@ -1,0 +1,1 @@
+import DataPanel from "../../../../components/DataPanel";export default function Page(){return <DataPanel title="User management" endpoint="/api/admin/users" kind="users"/>}

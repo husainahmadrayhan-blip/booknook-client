@@ -1,0 +1,1 @@
+export default function Loading(){return <main className="page container"><div className="skeleton" style={{height:38,width:260}}/><div className="grid" style={{marginTop:28}}>{Array.from({length:6},(_,i)=><div className="card" key={i}><div className="skeleton" style={{height:22,width:"60%"}}/><div className="skeleton" style={{height:50,marginTop:16}}/></div>)}</div></main>}

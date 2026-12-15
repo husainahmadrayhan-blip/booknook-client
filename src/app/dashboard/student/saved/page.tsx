@@ -1,0 +1,1 @@
+import DataPanel from "../../../../components/DataPanel";export default function Page(){return <DataPanel title="Saved tuitions" endpoint="/api/student/saved" kind="saved"/>}

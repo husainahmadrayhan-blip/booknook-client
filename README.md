@@ -1,64 +1,20 @@
-# BookNook – A Small Online Library
+# MentorLagbe Client
 
-BookNook is a responsive community library where readers can discover books, contribute titles, borrow available copies for seven days, and return them.
+Responsive Next.js App Router frontend for the MentorLagbe Smart Tuition & Mentorship Platform.
 
-**Live site:** Pending deployment. Add the public Vercel URL here after deployment.  
-**Client repository:** https://github.com/husainahmadrayhan-blip/booknook-client  
-**Server repository:** https://github.com/husainahmadrayhan-blip/-booknook-server
+- **Frontend preview:** https://booknook-client-1wtc-git-mentorlagbe-sync-husainahmadrayhan.vercel.app
+- **API deployment:** https://mentorlagbe-api-husainahmadrayhan.vercel.app
+- **API configuration:** Add `MONGODB_URI`, `JWT_SECRET`, and the shared `INTERNAL_AUTH_SECRET` to the API Vercel project; add `BETTER_AUTH_SECRET` and the same `INTERNAL_AUTH_SECRET` to the client Vercel project before testing production sign-in and data requests.
+- **Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS, BetterAuth, Sonner.
+- **Database design:** exactly four MongoDB collections — users, tuitions, applications, and payments. BetterAuth's credential accounts, sessions, verification and rate-limit storage are contained within users.
+- **Features:** responsive landing page with live featured tuitions; server-side search, subject/class/mode filters and pagination; tuition details and student-only application flow; Student/Tutor/Admin dashboards with collapsible sidebar; saved tuitions; applicant decisions; admin moderation and transaction views; profile and ImgBB uploads; Stripe checkout; accepted-student reviews; dark/light theme; toast notifications.
+- **Admin email:** ADMIN_EMAIL in server/.env (default admin@mentorlagbe.local).
+- **Admin password:** configured locally through ADMIN_PASSWORD; do not commit it. Share evaluator credentials only through the assignment submission process.
 
-## Features
+## Run locally
 
-- Browse the community bookshelf and see the newest six arrivals on the home page.
-- Search the catalogue by book title, author, and category.
-- Register and sign in with email/password or Google using BetterAuth and its MongoDB adapter.
-- Add books with an imgbb-hosted cover image, category, description, and total copy count.
-- Edit or delete only the books contributed by the signed-in user.
-- Borrow books for seven days and track the borrow and due dates.
-- Prevent duplicate active borrows and prevent borrowing when no copies are available.
-- Return borrowed books to restore availability for the next reader.
-- Protect write operations with short-lived JWTs issued after validating the BetterAuth session.
-- Responsive pages, loading states, custom confirmation dialogs, toast feedback, and a custom 404 page.
+Copy .env.example to .env.local and configure a valid MongoDB URI, BetterAuth secret, API URL and the same internal auth secret used by the server. Run npm install and npm run dev.
 
-## Tech stack
+In a separate terminal, run the server from the server directory. Use npm run seed for sample tuitions and npm run seed:admin in the client to create the BetterAuth admin identity.
 
-- Client: Next.js App Router, React, TypeScript, Swiper, Lucide, Sonner.
-- Authentication: BetterAuth with MongoDB adapter and Google OAuth.
-- API: Express.js, MongoDB Node.js driver, JSON Web Tokens.
-- Image hosting: imgbb.
-
-## Local development
-
-1. Install the client dependencies from the project root: `npm install`.
-2. Copy `.env.example` to `.env.local` and fill in MongoDB, BetterAuth, Google OAuth, JWT, API and imgbb settings.
-3. Use the same `MONGODB_URI` and `JWT_SECRET` in the client and server environment files.
-4. In a second terminal, open `server/`, run `npm install`, copy `server/.env.example` to `server/.env`, and configure the values.
-5. Start the API from `server/` with `npm run dev` (default port 4000).
-6. Start the client from the project root with `npm run dev` (default port 3000).
-
-## Environment variables
-
-Client `.env.local`: `MONGODB_URI`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `JWT_SECRET`, `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_IMGBB_API_KEY`.
-
-Server `server/.env`: `MONGODB_URI`, `JWT_SECRET`, `API_PORT`, `CLIENT_URL`.
-
-For Google sign-in, register the BetterAuth callback URL in Google Cloud Console. For deployment, host the Next.js client on Vercel and the Express API on Render, then configure the production origins and secrets in both dashboards.
-
-## API routes
-
-- `GET /books` – list books (newest first).
-- `GET /books/:id` – retrieve a book.
-- `POST /books` – add a book (JWT required).
-- `PATCH /books/:id` – update an owned book (JWT required).
-- `DELETE /books/:id` – delete an owned book (JWT required).
-- `POST /borrows` – borrow an available book (JWT required).
-- `GET /borrows` – list the signed-in user's active borrows (JWT required).
-- `DELETE /borrows/:id` – return an owned borrow (JWT required).
-
-## Deployment checklist
-
-- [ ] Configure production MongoDB, BetterAuth, Google OAuth, JWT and imgbb credentials.
-- [ ] Deploy the Express API and verify `/health`.
-- [ ] Deploy the Next.js client and set its API URL.
-- [ ] Set the API CORS allowlist to the deployed client origin.
-- [ ] Add the live site and both repository URLs above.
-- [ ] Verify route refresh, sign-in persistence, borrow/return stock counts and Google OAuth on the deployed domain.
+Main packages: next, react, better-auth, mongodb, tailwindcss, typescript, tsx, sonner.

@@ -1,0 +1,1 @@
+import DataPanel from "../../../../components/DataPanel";export default function Page(){return <DataPanel title="Payment transactions" endpoint="/api/admin/payments" kind="payments"/>}

@@ -1,0 +1,1 @@
+import DataPanel from "../../../../components/DataPanel";export default function Page(){return <DataPanel title="Tuition moderation" endpoint="/api/admin/tuitions" kind="adminTuitions"/>}

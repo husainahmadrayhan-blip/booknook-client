@@ -1,0 +1,1 @@
+import {Suspense} from "react";import DetailsClient from "./DetailsClient";export default function Page(){return <Suspense fallback={<main className="page container">Loading tuition details...</main>}><DetailsClient/></Suspense>}

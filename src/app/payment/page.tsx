@@ -2,9 +2,9 @@
 import { useState } from "react";
 
 const accounts = [
-  { id: "bkash-personal", name: "bKash Personal", number: "01721184246", qr: "QR: bKash Personal" },
-  { id: "bkash-merchant", name: "bKash Merchant", number: "01747697869", qr: "QR: bKash Merchant" },
-  { id: "nagad", name: "Nagad", number: "01721184246", qr: "Nagad QR not supplied" },
+  { id: "bkash-personal", name: "bKash Personal", number: "01721184246", qrImage: "/qr/bkash-personal.webp" },
+  { id: "bkash-merchant", name: "bKash Merchant", number: "01747697869", qrImage: "/qr/bkash-merchant.webp" },
+  { id: "nagad", name: "Nagad", number: "01721184246" },
 ];
 
 export default function PaymentPage() {
@@ -39,7 +39,18 @@ export default function PaymentPage() {
       <div style={{marginTop:22,padding:18,border:"1px solid #d9e2f0",borderRadius:16,textAlign:"center"}}>
         <span className="pill">{selected.name}</span><h2 style={{fontSize:28,margin:"12px 0"}}>{selected.number}</h2>
         <button type="button" className="btn btn-outline" onClick={()=>navigator.clipboard.writeText(selected.number)}>নম্বর কপি করুন</button>
-        <p className="muted" style={{marginTop:12}}>{selected.qr} — QR image placement will be enabled with the uploaded asset.</p>
+        {selected.qrImage ? (
+          <div style={{marginTop:18}}>
+            <img
+              src={selected.qrImage}
+              alt={`${selected.name} QR code`}
+              style={{display:"block",width:"min(100%, 340px)",height:"auto",maxHeight:460,objectFit:"contain",margin:"0 auto",borderRadius:12}}
+            />
+            <p className="muted" style={{marginTop:10}}>QR স্ক্যান করে টাকা পাঠান</p>
+          </div>
+        ) : (
+          <p className="muted" style={{marginTop:14}}>এই পেমেন্ট মাধ্যমের QR code দেওয়া হয়নি। নম্বরে টাকা পাঠান।</p>
+        )}
       </div>
       <form onSubmit={submit} style={{display:"grid",gap:14,marginTop:24}}>
         <label>যে নম্বর থেকে টাকা পাঠিয়েছেন<input required inputMode="numeric" value={senderNumber} onChange={e=>setSenderNumber(e.target.value)} placeholder="01XXXXXXXXX" /></label>

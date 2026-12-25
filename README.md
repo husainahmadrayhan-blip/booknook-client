@@ -28,3 +28,8 @@ Main packages: next, react, better-auth, mongodb, tailwindcss, typescript, tsx, 
 - **Client repository:** https://github.com/husainahmadrayhan-blip/booknook-client
 - **Demo Tutor:** `tutor1@mentorlagbe.local`; its one-time generated password is saved locally in `.env.local` after running `npm run seed:tutor`. Do not commit that password.
 - **Demo Admin:** `admin@mentorlagbe.local`; its password is supplied through the private `ADMIN_PASSWORD` environment variable. Share it only through the private assignment submission channel.
+
+
+## bKash Checkout
+
+The Pro pricing page starts bKash Tokenized Checkout through the Express API. Configure the bKash credentials and merchant-approved BDT plan amounts only in the server deployment environment. The client never receives bKash secrets. The current checkout is a one-time payment; automatic monthly renewal is not enabled.

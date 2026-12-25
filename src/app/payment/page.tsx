@@ -31,16 +31,33 @@ const accounts: PaymentAccount[] = [
 ];
 
 function makeQrImage(data: string, size: number, color: string): string {
-  const packed = window.atob(data);
-  let path = "";
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  const packed = new Uint8Array(Math.ceil((data.length * 3) / 4));
+  let byteIndex = 0;
+  let accumulator = 0;
+  let bitCount = 0;
 
+  // Decode base64 without browser-only APIs so the QR also renders during SSR.
+  for (let i = 0; i < data.length; i++) {
+    const value = alphabet.indexOf(data[i]);
+    if (value < 0) continue;
+    accumulator = (accumulator << 6) | value;
+    bitCount += 6;
+    if (bitCount >= 8) {
+      bitCount -= 8;
+      packed[byteIndex++] = (accumulator >> bitCount) & 255;
+      accumulator &= (1 << bitCount) - 1;
+    }
+  }
+
+  let path = "";
   for (let y = 0; y < size; y++) {
     let runStart = -1;
     for (let x = 0; x <= size; x++) {
       let dark = false;
       if (x < size) {
         const bitIndex = y * size + x;
-        dark = ((packed.charCodeAt(bitIndex >> 3) >> (7 - (bitIndex & 7))) & 1) === 1;
+        dark = ((packed[bitIndex >> 3] >> (7 - (bitIndex & 7))) & 1) === 1;
       }
       if (dark && runStart === -1) {
         runStart = x;
@@ -63,7 +80,7 @@ function makeQrImage(data: string, size: number, color: string): string {
     path +
     '"/></svg>';
 
-  return "data:image/svg+xml;base64," + window.btoa(svg);
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
 export default function PaymentPage() {
